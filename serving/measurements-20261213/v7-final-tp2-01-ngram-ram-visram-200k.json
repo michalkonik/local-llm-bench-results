@@ -1,0 +1,100 @@
+{
+ "model": "qwen3.8-flash-next-uncensored",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "url": "http://localhost:8080",
+ "date": "2026-12-13 12:34",
+ "results": [
+  {
+   "model": "qwen3.8-flash-next-uncensored",
+   "prompt": "chat",
+   "conc": 1,
+   "rep": 0,
+   "per_stream": 161.8,
+   "total": 161.8,
+   "ttft": 115.9,
+   "gen": 700,
+   "prompt_tokens": 84
+  },
+  {
+   "model": "qwen3.8-flash-next-uncensored",
+   "prompt": "chat",
+   "conc": 1,
+   "rep": 1,
+   "per_stream": 148.7,
+   "total": 148.7,
+   "ttft": 0.05,
+   "gen": 700,
+   "prompt_tokens": 84
+  },
+  {
+   "model": "qwen3.8-flash-next-uncensored",
+   "prompt": "code16k",
+   "conc": 1,
+   "rep": 0,
+   "per_stream": 198.3,
+   "total": 198.3,
+   "ttft": 2.25,
+   "gen": 700,
+   "prompt_tokens": 11553
+  },
+  {
+   "model": "qwen3.8-flash-next-uncensored",
+   "prompt": "code16k",
+   "conc": 1,
+   "rep": 1,
+   "per_stream": 174.8,
+   "total": 174.8,
+   "ttft": 0.04,
+   "gen": 700,
+   "prompt_tokens": 11553
+  },
+  {
+   "model": "qwen3.8-flash-next-uncensored",
+   "prompt": "chat",
+   "conc": 2,
+   "rep": 0,
+   "per_stream": 134.5,
+   "total": 269.0,
+   "ttft": 0.07,
+   "gen": 700,
+   "prompt_tokens": 84
+  },
+  {
+   "model": "qwen3.8-flash-next-uncensored",
+   "prompt": "chat",
+   "conc": 2,
+   "rep": 1,
+   "per_stream": 124.5,
+   "total": 249.1,
+   "ttft": 0.06,
+   "gen": 700,
+   "prompt_tokens": 84
+  },
+  {
+   "model": "qwen3.8-flash-next-uncensored",
+   "prompt": "code16k",
+   "conc": 2,
+   "rep": 0,
+   "per_stream": 150.3,
+   "total": 300.7,
+   "ttft": 0.05,
+   "gen": 700,
+   "prompt_tokens": 11553
+  },
+  {
+   "model": "qwen3.8-flash-next-uncensored",
+   "prompt": "code16k",
+   "conc": 2,
+   "rep": 1,
+   "per_stream": 163.8,
+   "total": 327.6,
+   "ttft": 0.05,
+   "gen": 700,
+   "prompt_tokens": 11553
+  }
+ ]
+}
