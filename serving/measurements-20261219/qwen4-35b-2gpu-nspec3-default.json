@@ -1,0 +1,108 @@
+{
+ "model": "qwen4-35b-a3b-uncensored",
+ "sampling": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "url": "http://localhost:8080",
+ "date": "2026-12-19 00:03",
+ "results": [
+  {
+   "model": "qwen4-35b-a3b-uncensored",
+   "prompt": "chat",
+   "conc": 1,
+   "rep": 0,
+   "per_stream": 248.8,
+   "total": 248.8,
+   "ttft": 20.36,
+   "prefill_tps": 2.7,
+   "gen": 700,
+   "prompt_tokens": 54
+  },
+  {
+   "model": "qwen4-35b-a3b-uncensored",
+   "prompt": "chat",
+   "conc": 1,
+   "rep": 1,
+   "per_stream": 238.2,
+   "total": 238.2,
+   "ttft": 0.03,
+   "prefill_tps": 1934.1,
+   "gen": 700,
+   "prompt_tokens": 54
+  },
+  {
+   "model": "qwen4-35b-a3b-uncensored",
+   "prompt": "code16k",
+   "conc": 1,
+   "rep": 0,
+   "per_stream": 327.0,
+   "total": 327.0,
+   "ttft": 0.98,
+   "prefill_tps": 11712.3,
+   "gen": 700,
+   "prompt_tokens": 11527
+  },
+  {
+   "model": "qwen4-35b-a3b-uncensored",
+   "prompt": "code16k",
+   "conc": 1,
+   "rep": 1,
+   "per_stream": 335.4,
+   "total": 335.4,
+   "ttft": 0.31,
+   "prefill_tps": 37511.1,
+   "gen": 700,
+   "prompt_tokens": 11527
+  },
+  {
+   "model": "qwen4-35b-a3b-uncensored",
+   "prompt": "chat",
+   "conc": 4,
+   "rep": 0,
+   "per_stream": 140.2,
+   "total": 560.8,
+   "ttft": 0.06,
+   "prefill_tps": 853.3,
+   "gen": 700,
+   "prompt_tokens": 54
+  },
+  {
+   "model": "qwen4-35b-a3b-uncensored",
+   "prompt": "chat",
+   "conc": 4,
+   "rep": 1,
+   "per_stream": 145.3,
+   "total": 581.1,
+   "ttft": 0.03,
+   "prefill_tps": 1555.2,
+   "gen": 700,
+   "prompt_tokens": 54
+  },
+  {
+   "model": "qwen4-35b-a3b-uncensored",
+   "prompt": "code16k",
+   "conc": 4,
+   "rep": 0,
+   "per_stream": 180.7,
+   "total": 722.7,
+   "ttft": 0.7,
+   "prefill_tps": 16352.7,
+   "gen": 700,
+   "prompt_tokens": 11527
+  },
+  {
+   "model": "qwen4-35b-a3b-uncensored",
+   "prompt": "code16k",
+   "conc": 4,
+   "rep": 1,
+   "per_stream": 185.8,
+   "total": 743.4,
+   "ttft": 0.71,
+   "prefill_tps": 16319.7,
+   "gen": 700,
+   "prompt_tokens": 11527
+  }
+ ]
+}
