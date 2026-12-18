@@ -25,6 +25,16 @@ Added `StillDeadcode/qwen4-35b-a3b-iqr-v4` (`qwen4-35b-a3b-iq8r-v4-df2-1215.rad`
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **`qwen4-35b-iq8r-df2-gpu13.json`** | **209.3–210.5** | **249.1–281.2** | **1.03 s** (`11,196 pp/s`) | **160.6–161.9 / 321.2–323.7** | **203.2–208.2 / 406.4–416.4** | **126.6–132.3 / 506.3–529.3** | **167.8–174.6 / 671.4–698.4** |
 
+## DeepSeek-V4.1-Flash-1214 Uncensored (`llama.cpp` `77ea610` ROCm, 4 GPU, `IQ1_M` + `DSpark`)
+
+Added `AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF` (`IQ1_M` 7 shards = 114 GiB weights + 103 GiB `IQ4_NL` lazy-read Engram + 8.0 GiB `DSpark` draft) on `llama.cpp` `77ea610` ROCm (`gfx1201`, rocWMMA FA) across all 4× R9700 GPUs (`HIP_VISIBLE_DEVICES=0,1,2,3`, 100% main-model VRAM residency, DSpark trunk on GPU 3 with `-ncmoed 99`, `--spec-type draft-dspark,ngram-mod --spec-draft-n-max 5`).
+
+> Note: Vulkan (`77ea610`) measured 21.1–23.5 tok/s (2.7× slower than ROCm); `--split-mode tensor` in `llama.cpp` `77ea610` hits a CPU spin-hang during `deepseek41` `IQ1_M` tensor sharding (both `mmap` and `dio`).
+
+| File | Config | chat x1 (tok/s) | code16k x1 (tok/s) | code16k cold TTFT |
+|---|---|---:|---:|---:|
+| **`deepseek-v41-rocm-4gpu-dspark5.json`** | **ROCm 4-GPU layer split, 100% VRAM + DSpark `n-max 5` + `ngram-mod`** | **37.5** | **57.6** | **25.90 s** (`443 pp/s`) |
+
 Dual-instance co-running (`#1` on GPUs 0+1 with `NGRAM=ram` + `#2` on GPUs 2+3 with `NGRAM=disk`) validated with smoke tests (answer + tool call + vision on both): `#1` 66.2 GiB + `#2` 18.8 GiB = 85.0 GiB combined RAM (down from 93.4 GiB on `1.13.0`), `#2` cold start 26 s (down from 35 s).
 
 ## llama.cpp Vulkan (`0ce8cd1` → `77ea610`, `1.2.0-dev`)
