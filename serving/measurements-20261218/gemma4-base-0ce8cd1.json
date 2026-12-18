@@ -1,0 +1,100 @@
+{
+ "model": "gemma-4-26b-a4b",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64
+ },
+ "url": "http://localhost:8080",
+ "date": "2026-12-18 10:02",
+ "results": [
+  {
+   "model": "gemma-4-26b-a4b",
+   "prompt": "chat",
+   "conc": 1,
+   "rep": 0,
+   "per_stream": 137.3,
+   "total": 137.3,
+   "ttft": 32.49,
+   "gen": 700,
+   "prompt_tokens": 46
+  },
+  {
+   "model": "gemma-4-26b-a4b",
+   "prompt": "chat",
+   "conc": 1,
+   "rep": 1,
+   "per_stream": 141.3,
+   "total": 141.3,
+   "ttft": 0.16,
+   "gen": 700,
+   "prompt_tokens": 46
+  },
+  {
+   "model": "gemma-4-26b-a4b",
+   "prompt": "code16k",
+   "conc": 1,
+   "rep": 0,
+   "per_stream": 135.4,
+   "total": 135.4,
+   "ttft": 3.47,
+   "gen": 700,
+   "prompt_tokens": 12771
+  },
+  {
+   "model": "gemma-4-26b-a4b",
+   "prompt": "code16k",
+   "conc": 1,
+   "rep": 1,
+   "per_stream": 127.5,
+   "total": 127.5,
+   "ttft": 0.17,
+   "gen": 700,
+   "prompt_tokens": 12771
+  },
+  {
+   "model": "gemma-4-26b-a4b",
+   "prompt": "chat",
+   "conc": 2,
+   "rep": 0,
+   "per_stream": 88.9,
+   "total": 177.8,
+   "ttft": 0.44,
+   "gen": 700,
+   "prompt_tokens": 46
+  },
+  {
+   "model": "gemma-4-26b-a4b",
+   "prompt": "chat",
+   "conc": 2,
+   "rep": 1,
+   "per_stream": 86.6,
+   "total": 173.2,
+   "ttft": 0.87,
+   "gen": 700,
+   "prompt_tokens": 46
+  },
+  {
+   "model": "gemma-4-26b-a4b",
+   "prompt": "code16k",
+   "conc": 2,
+   "rep": 0,
+   "per_stream": 73.7,
+   "total": 147.5,
+   "ttft": 1.32,
+   "gen": 700,
+   "prompt_tokens": 12771
+  },
+  {
+   "model": "gemma-4-26b-a4b",
+   "prompt": "code16k",
+   "conc": 2,
+   "rep": 1,
+   "per_stream": 89.4,
+   "total": 178.8,
+   "ttft": 1.41,
+   "gen": 700,
+   "prompt_tokens": 12771
+  }
+ ]
+}

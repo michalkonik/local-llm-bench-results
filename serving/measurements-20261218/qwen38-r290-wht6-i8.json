@@ -1,0 +1,108 @@
+{
+ "model": "qwen3.8-flash-next-uncensored",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "url": "http://localhost:8080",
+ "date": "2026-12-18 10:37",
+ "results": [
+  {
+   "model": "qwen3.8-flash-next-uncensored",
+   "prompt": "chat",
+   "conc": 1,
+   "rep": 0,
+   "per_stream": 202.6,
+   "total": 202.6,
+   "ttft": 0.07,
+   "prefill_tps": 1121.4,
+   "gen": 700,
+   "prompt_tokens": 84
+  },
+  {
+   "model": "qwen3.8-flash-next-uncensored",
+   "prompt": "chat",
+   "conc": 1,
+   "rep": 1,
+   "per_stream": 191.9,
+   "total": 191.9,
+   "ttft": 0.05,
+   "prefill_tps": 1807.8,
+   "gen": 700,
+   "prompt_tokens": 84
+  },
+  {
+   "model": "qwen3.8-flash-next-uncensored",
+   "prompt": "code16k",
+   "conc": 1,
+   "rep": 0,
+   "per_stream": 232.8,
+   "total": 232.8,
+   "ttft": 2.0,
+   "prefill_tps": 5777.6,
+   "gen": 700,
+   "prompt_tokens": 11553
+  },
+  {
+   "model": "qwen3.8-flash-next-uncensored",
+   "prompt": "code16k",
+   "conc": 1,
+   "rep": 1,
+   "per_stream": 245.2,
+   "total": 245.2,
+   "ttft": 0.29,
+   "prefill_tps": 40147.5,
+   "gen": 700,
+   "prompt_tokens": 11553
+  },
+  {
+   "model": "qwen3.8-flash-next-uncensored",
+   "prompt": "chat",
+   "conc": 2,
+   "rep": 0,
+   "per_stream": 163.2,
+   "total": 326.4,
+   "ttft": 0.05,
+   "prefill_tps": 1657.7,
+   "gen": 700,
+   "prompt_tokens": 84
+  },
+  {
+   "model": "qwen3.8-flash-next-uncensored",
+   "prompt": "chat",
+   "conc": 2,
+   "rep": 1,
+   "per_stream": 173.2,
+   "total": 346.5,
+   "ttft": 0.04,
+   "prefill_tps": 1875.4,
+   "gen": 700,
+   "prompt_tokens": 84
+  },
+  {
+   "model": "qwen3.8-flash-next-uncensored",
+   "prompt": "code16k",
+   "conc": 2,
+   "rep": 0,
+   "per_stream": 144.7,
+   "total": 289.3,
+   "ttft": 0.57,
+   "prefill_tps": 20420.2,
+   "gen": 700,
+   "prompt_tokens": 11553
+  },
+  {
+   "model": "qwen3.8-flash-next-uncensored",
+   "prompt": "code16k",
+   "conc": 2,
+   "rep": 1,
+   "per_stream": 173.9,
+   "total": 347.9,
+   "ttft": 0.56,
+   "prefill_tps": 20521.8,
+   "gen": 700,
+   "prompt_tokens": 11553
+  }
+ ]
+}

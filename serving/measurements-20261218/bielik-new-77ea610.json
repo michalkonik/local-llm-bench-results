@@ -1,0 +1,60 @@
+{
+ "model": "bielik-11b",
+ "sampling": {
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "top_k": 40
+ },
+ "url": "http://localhost:8080",
+ "date": "2026-12-18 10:09",
+ "results": [
+  {
+   "model": "bielik-11b",
+   "prompt": "chat",
+   "conc": 1,
+   "rep": 0,
+   "per_stream": 47.4,
+   "total": 47.4,
+   "ttft": 0.12,
+   "prefill_tps": 2061.1,
+   "gen": 306,
+   "prompt_tokens": 239
+  },
+  {
+   "model": "bielik-11b",
+   "prompt": "chat",
+   "conc": 1,
+   "rep": 1,
+   "per_stream": 47.0,
+   "total": 47.0,
+   "ttft": 0.08,
+   "prefill_tps": 2820.2,
+   "gen": 700,
+   "prompt_tokens": 239
+  },
+  {
+   "model": "bielik-11b",
+   "prompt": "code16k",
+   "conc": 1,
+   "rep": 0,
+   "per_stream": 37.7,
+   "total": 37.7,
+   "ttft": 6.76,
+   "prefill_tps": 2069.2,
+   "gen": 700,
+   "prompt_tokens": 13990
+  },
+  {
+   "model": "bielik-11b",
+   "prompt": "code16k",
+   "conc": 1,
+   "rep": 1,
+   "per_stream": 37.6,
+   "total": 37.6,
+   "ttft": 0.08,
+   "prefill_tps": 184736.2,
+   "gen": 700,
+   "prompt_tokens": 13990
+  }
+ ]
+}
