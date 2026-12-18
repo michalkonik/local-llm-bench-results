@@ -13,8 +13,17 @@ Upgraded from `stilldeadcode/radiance:1.13.0` (`qwen3.8-next-flash-uncensored-fp
 | Variant | Config highlights | chat x1 (tok/s) | code16k x1 (tok/s) | code16k TTFT (cold / warm) | chat x2 (per / total) | code16k x2 (per / total) | Container RAM | Notes |
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | Baseline (`1.13.0` `v7-final`) | `fp8-iq4r-moe.rad`, `WIRE=exact`, `KVDT=bf16`, `HOSTPOOL=8192` | 148.7–161.8 | 174.8–198.3 | 2.25 s / 0.04 s | 124.5–134.5 / 249.1–269.0 | 150.3–163.8 / 300.7–327.6 | 70.6 GiB | Previous production config |
-| **`qwen38-r290-exact-i8`** | **`2.9.0`, `iqr-v4.rad`, `WIRE=exact`, `KVDT=i8`, `HOSTPOOL=12288`** | **189.7–220.8** (+36.5%) | **233.6–252.4** (+27.3%) | **2.15 s / 0.30 s** | **161.5–161.6 / 322.9–323.2** (+20.1%) | **151.1–171.0 / 302.1–342.0** (+4.4%) | **66.6 GiB** | **Kept** — lossless wire, fastest x1, 4 GiB less RAM |
+| `qwen38-r290-exact-i8` | `2.9.0`, `iqr-v4.rad`, `GPUS=0,1`, `WIRE=exact`, `KVDT=i8`, `NSPEC=4` | 189.7–220.8 (+36.5%) | 233.6–252.4 (+27.3%) | 2.15 s / 0.30 s | 161.5–161.6 / 322.9–323.2 (+20.1%) | 151.1–171.0 / 302.1–342.0 (+4.4%) | 66.6 GiB | Initial 2.9.0 baseline on `0,1` (x8+x4) |
+| **`qwen38-r290-gpu02-tuned`** | **`2.9.0`, `GPUS=0,2` (dual x8), `draft-window: adaptive` (max 6), `draft-hybrid: on`, `prefill-span: 4`, `max-num-batched-tokens: 8192`, `queue-reserve: 2`** | **199.2–222.7** (+37.6%) | **241.8–260.9** (+31.6%) | **1.60 s / 0.21 s** (`7216 pp/s`) | **157.7–189.3 / 315.5–378.6** (+40.7%) | **155.4–196.3 / 310.9–392.5** (+19.8%) | **66.6 GiB** | **Final kept config** — dual PCIe Gen5 x8 eliminates x4 bottleneck; 100% lossless |
 | `qwen38-r290-wht6-i8` | `2.9.0`, `iqr-v4.rad`, `WIRE=wht6`, `KVDT=i8`, `HOSTPOOL=12288` | 191.9–202.6 | 232.8–245.2 | 2.00 s / 0.29 s | 163.2–173.2 / 326.4–346.5 | 144.7–173.9 / 289.3–347.9 | 66.6 GiB | Rolled back — lossy all-reduce and slower at x1 |
+
+## Qwen4-35B-A3B Uncensored (`radiance:2.9.0`, IQ8R-V4 + DFlash2 + control vector, GPUs 1+3)
+
+Added `StillDeadcode/qwen4-35b-a3b-iqr-v4` (`qwen4-35b-a3b-iq8r-v4-df2-1215.rad`, 54.5 GiB) with `StillDeadcode/radiance-vectors` runtime uncensoring control vector (`qwen4-35b-a3b-qwen4exp-2048-40-control-vector.gguf`), `GPUS=1,3` (co-runs with `qwen3.8` on `0,2`), `KVDT=i8`, `NGRAM=ram`, `NSPEC=3`, `262k` ctx × 8 slots, 20 s cold start.
+
+| File | chat x1 (tok/s) | code16k x1 (tok/s) | code16k cold TTFT | chat x2 (per / total) | code16k x2 (per / total) | chat x4 (per / total) | code16k x4 (per / total) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **`qwen4-35b-iq8r-df2-gpu13.json`** | **209.3–210.5** | **249.1–281.2** | **1.03 s** (`11,196 pp/s`) | **160.6–161.9 / 321.2–323.7** | **203.2–208.2 / 406.4–416.4** | **126.6–132.3 / 506.3–529.3** | **167.8–174.6 / 671.4–698.4** |
 
 Dual-instance co-running (`#1` on GPUs 0+1 with `NGRAM=ram` + `#2` on GPUs 2+3 with `NGRAM=disk`) validated with smoke tests (answer + tool call + vision on both): `#1` 66.2 GiB + `#2` 18.8 GiB = 85.0 GiB combined RAM (down from 93.4 GiB on `1.13.0`), `#2` cold start 26 s (down from 35 s).
 
