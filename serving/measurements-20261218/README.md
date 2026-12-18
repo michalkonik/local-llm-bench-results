@@ -41,6 +41,17 @@ Added `AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF` (`IQ1_M` 7 s
 
 > PSU note: Removing `DS4_AR_HOST=4` (which spiked 16 CPU threads concurrently with 4×250 W GPUs) and setting `--prefill-chunk 2048` + `--reserve-mib 768` makes true 4-GPU TP=4 100% PSU-safe at the rig's full 250 W/card cap (`1,005 W` peak across 4 GPUs, zero GTT eviction, 99.9–100.0% VRAM expert hit). `--tp 2` (`deepseek-v4.1-flash-uncensored`) remains available as a 2-GPU-active backup.
 
+## Mistral 5 Nano 95B Uncensored (`NemoChonk-Nano-95B-A7B-Heretic`, Project Maya `maya-nemochonk` `gfx1201`)
+
+Added `synthetic0x/NemoChonk-Nano-95B-A7B-Heretic-GGUF` (`MXFP4_MOE`, 51.39 GiB native MXFP4 experts + Q8_0 dense, Heretic minimal-KL uncensoring) + `ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF` (`mtp` MXFP4 drafter, 3.29 GiB) on Project Maya `maya-nemochonk` (`gfx1201` ROCm, HIP Graph capture, `--kv q8`, `--drafting mtp+lookup`, `MAYA_NC_AR_F16=1`, `MAYA_NC_AR_P2P=0` host-AR-f16, `MAYA_NC_PREFILL_AR_I8=1`).
+
+| File | Config | Cold start | chat x1 (tok/s) | code16k x1 (tok/s) | code16k cold TTFT |
+|---|---|---:|---:|---:|---:|
+| `mistral5-nano-95b-maya-tp2.json` | 2-GPU dual-x8 TP=2 (`--gpus 0,2`, `131k` ctx, `1.41 GiB` KV) | 7.4 s | 121.5–130.3 | 127.7–129.3 | 12.07 s (`904 pp/s`) |
+| **`mistral5-nano-95b-maya-tp4.json`** | **4-GPU TP=4 (`--gpus 0,2,1,3`, `262k` ctx, `5.48 GiB` KV, `host-AR-f16`, MTP+lookup, PSU-safe at 250 W/card)** | **18–19.5 s** | **147.8–159.4** (+23%) | **155.1–165.3** (peak 174.5 / 206 bursts) (+35%) | **9.91 s** (`1,100 pp/s`) |
+
+> Notes: On AM5 consumer PCIe root complex, `host-AR-f16` (`MAYA_NC_AR_P2P=0`) beat `P2P-f16` by +12% decode and +30% prefill. `--parallel 2` disabled the single-stream MTP fast path (`119 tok/s` vs `165–175 tok/s`), so production uses `--parallel 1`. Live `llama-swap` smoke test (answer + tool call): PASS.
+
 Dual-instance co-running (`#1` on GPUs 0+1 with `NGRAM=ram` + `#2` on GPUs 2+3 with `NGRAM=disk`) validated with smoke tests (answer + tool call + vision on both): `#1` 66.2 GiB + `#2` 18.8 GiB = 85.0 GiB combined RAM (down from 93.4 GiB on `1.13.0`), `#2` cold start 26 s (down from 35 s).
 
 ## llama.cpp Vulkan (`0ce8cd1` → `77ea610`, `1.2.0-dev`)
