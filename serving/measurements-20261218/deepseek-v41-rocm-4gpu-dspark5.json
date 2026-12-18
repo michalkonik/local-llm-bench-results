@@ -1,0 +1,36 @@
+{
+ "model": "deepseek-v4.1-flash",
+ "sampling": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 40
+ },
+ "url": "http://127.0.0.1:8093",
+ "date": "2026-12-18 14:10",
+ "results": [
+  {
+   "model": "deepseek-v4.1-flash",
+   "prompt": "chat",
+   "conc": 1,
+   "rep": 0,
+   "per_stream": 37.5,
+   "total": 37.5,
+   "ttft": 2.33,
+   "prefill_tps": 26.2,
+   "gen": 700,
+   "prompt_tokens": 61
+  },
+  {
+   "model": "deepseek-v4.1-flash",
+   "prompt": "code16k",
+   "conc": 1,
+   "rep": 0,
+   "per_stream": 57.6,
+   "total": 57.6,
+   "ttft": 25.9,
+   "prefill_tps": 443.0,
+   "gen": 700,
+   "prompt_tokens": 11475
+  }
+ ]
+}
