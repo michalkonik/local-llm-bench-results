@@ -33,7 +33,11 @@ Added `AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF` (`IQ1_M` 7 s
 
 | File | Config | chat x1 (tok/s) | code16k x1 (tok/s) | code16k cold TTFT |
 |---|---|---:|---:|---:|
-| **`deepseek-v41-rocm-4gpu-dspark5.json`** | **ROCm 4-GPU layer split, 100% VRAM + DSpark `n-max 5` + `ngram-mod`** | **37.5** | **57.6** | **25.90 s** (`443 pp/s`) |
+| `deepseek-v41-rocm-4gpu-dspark5.json` | `llama.cpp` `77ea610` ROCm 4-GPU layer split + DSpark `n-max 5` + `ngram-mod` | 37.5 | 57.6 | 25.90 s (`443 pp/s`) |
+| **`deepseek-v41-maya-tp2-ar2.json`** | **Project Maya `maya-ds4` (`gfx1201`), `--gpus 0,2,1,3 --tp 2` (PSU-safe 2×TP2), `DS4_AR2=2`, `DS4_AR2_DECODE=2`, `DS4_DRAFT_COST=1`, `DS4_DSPARK_SAMPLE=1`, `DS4_ROUTE_FUSE=2`, `DS4_DECODE_TRIM=15`** | **72.8–74.5** (+99%) | **63.6–78.4** (+36%) | **21.68 s** (`529 pp/s`) |
+| **Maya `maya-ds4` TP=4 (`Test M-TP4-5`)** | **Project Maya `maya-ds4` (`gfx1201`), `--gpus 0,2,1,3 --tp 4`, `MAYA_DS4_TP_GGUF_UNEVEN=1`, `DS4_AR_F16=1`, `DS4_AR_ZC=1`, `DS4_AR_HOST=4`, `DS4_MOE_LATE_PART=1`, `DS4_DRAFT_COST=1`, `--dspark-conf 0.10`, `--suffix-draft 24`** | **87.0–95.0** (+153%) | **99.8–124.1** (+115%) | **14.38 s** (`798 pp/s`) |
+
+> PSU note: True 4-GPU TP=4 dense prefill at 250 W/card cap (~1,000 W+ GPU + CPU/board) sits near the rig's PSU OCP threshold. Lowering the 4× R9700 power cap to 190–200 W (memory-bandwidth-bound decode is unaffected) keeps TP=4 safely under 800 W GPU peak; `--tp 2` (`deepseek-v4.1-flash-uncensored`) activates at most 2 GPUs at a time and is PSU-safe at 250 W/card.
 
 Dual-instance co-running (`#1` on GPUs 0+1 with `NGRAM=ram` + `#2` on GPUs 2+3 with `NGRAM=disk`) validated with smoke tests (answer + tool call + vision on both): `#1` 66.2 GiB + `#2` 18.8 GiB = 85.0 GiB combined RAM (down from 93.4 GiB on `1.13.0`), `#2` cold start 26 s (down from 35 s).
 

@@ -1,0 +1,84 @@
+{
+ "model": "deepseek-v4.1-flash-uncensored",
+ "sampling": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 40
+ },
+ "url": "http://127.0.0.1:8094",
+ "date": "2026-12-18 21:23",
+ "results": [
+  {
+   "model": "deepseek-v4.1-flash-uncensored",
+   "prompt": "chat",
+   "conc": 1,
+   "rep": 0,
+   "per_stream": 72.8,
+   "total": 72.8,
+   "ttft": 0.47,
+   "prefill_tps": 130.3,
+   "gen": 700,
+   "prompt_tokens": 61
+  },
+  {
+   "model": "deepseek-v4.1-flash-uncensored",
+   "prompt": "chat",
+   "conc": 1,
+   "rep": 1,
+   "per_stream": 73.6,
+   "total": 73.6,
+   "ttft": 0.02,
+   "prefill_tps": 2588.3,
+   "gen": 700,
+   "prompt_tokens": 61
+  },
+  {
+   "model": "deepseek-v4.1-flash-uncensored",
+   "prompt": "chat",
+   "conc": 1,
+   "rep": 2,
+   "per_stream": 74.5,
+   "total": 74.5,
+   "ttft": 0.02,
+   "prefill_tps": 2703.8,
+   "gen": 700,
+   "prompt_tokens": 61
+  },
+  {
+   "model": "deepseek-v4.1-flash-uncensored",
+   "prompt": "code16k",
+   "conc": 1,
+   "rep": 0,
+   "per_stream": 78.4,
+   "total": 78.4,
+   "ttft": 21.68,
+   "prefill_tps": 529.4,
+   "gen": 700,
+   "prompt_tokens": 11475
+  },
+  {
+   "model": "deepseek-v4.1-flash-uncensored",
+   "prompt": "code16k",
+   "conc": 1,
+   "rep": 1,
+   "per_stream": 45.7,
+   "total": 45.7,
+   "ttft": 0.03,
+   "prefill_tps": 383158.1,
+   "gen": 700,
+   "prompt_tokens": 11475
+  },
+  {
+   "model": "deepseek-v4.1-flash-uncensored",
+   "prompt": "code16k",
+   "conc": 1,
+   "rep": 2,
+   "per_stream": 63.6,
+   "total": 63.6,
+   "ttft": 0.2,
+   "prefill_tps": 57084.1,
+   "gen": 700,
+   "prompt_tokens": 11475
+  }
+ ]
+}
